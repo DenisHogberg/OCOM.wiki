@@ -1,61 +1,43 @@
 # Roadmap
 
-**Wiki Status:** Foundational (v0.1) · **Type:** Informative
-**Grounded in:** Core specification (Manifest, Governance, Versioning), current repository state (OCOM Specification v0.1 documents, OCOM-Reader reference implementation)
+**Type:** Convenience Representation (informative). **Retells:** [ROADMAP.md](https://github.com/DenisHogberg/OCOM/blob/main/ROADMAP.md). **Checked against:** commit `872f3c2`, 9 September 2026.
 
-← Back to [[Home]] · See also [[Architecture]]
+`ROADMAP.md` is a record of what actually happened, not a plan. Its own closing note says it replaced an earlier forward-looking v0.1/v0.2/v1.0 plan, because `Standard Evolution Methodology.md` prefers evidence over prediction. The site publishes the same file as the [Evolution Record](https://ocom.uno/evolution). This page condenses it; read the file for the full wording.
 
----
+## Completed
 
-## Purpose
+| Date | Item | In short |
+|---|---|---|
+| 21 July 2026 | v0.1: Core Specification | Released: Meta-model, structural models, language and conformance rules, Core charter and principles, 13 domain profiles, entity catalog, Reference Architecture views, the iGaming worked example, the Memory and AI extension layers |
+| 22 July 2026 | Governance Framework | Baseline: 10 documents, later grown through the same process; changes only via its own approved process |
+| 22 July 2026 | Specification v0.2 (Reading Path) | Baseline, Architecture Committee Approved with Editorial Changes: nine chapters compiling the normative documents into one sequential entry point; no new architecture |
+| 22 July 2026 | Adoption Framework (M021) | Getting Started, First Pilot, FAQ, Common Mistakes, restating the specification for a first-time reader |
+| 3 August 2026 | Publication Node: ocom.uno | Rebuildable projections of the repository (Vocabulary, reading path, Adoption pages) plus site-held informative records and one Consumer Tool; none defines a term or is a second source of truth |
+| 12 August 2026 | Implementation Reference Case (EXAMPLES-CASE-PERFMKT-01) | An anonymized end-to-end adoption narrative: identity first, events and evidence second, the commercial and governance layers, then projections. Distilled from real rollouts under NDA; the organization, names and details are changed |
+| September 2026 | Public essay "Your organization is not your software" | Published at [ocom.uno/why](https://ocom.uno/why): motivation, origin, boundaries of applicability, and an invitation to break the model |
 
-OCOM is explicitly framed by its own Manifest as an evolving specification, not a finished product: it "is intended to evolve through successive versions while preserving conceptual consistency," and future revisions may introduce new concepts without changing the fundamental principles already established. This roadmap sequences that evolution into four phases. It describes intent and direction, not committed dates — timelines are deliberately omitted at this stage of the specification's life.
+Not in the completed list, but recorded elsewhere in the repository and relevant to reading it: the Constitution v1.0 (`CAND-006`, 26 July 2026) and the Architecture Freeze (`CAND-007`, 27 July 2026); see [Governance](Governance).
 
-## Phase 1 — Concept Foundation
+## Current state
 
-**Focus:** establish the vocabulary and principles everything else builds on.
+- The Standard Evolution Methodology is active. Its first Reference Case, OBS-003 (Object Attribute Lifecycle Categories), is logged and Open, pending independent corroboration before any Core impact is considered.
+- Governance and Specification v0.2 are frozen baselines; they change only through their own processes (editorial fixes, or an ADR for architectural change).
+- The repository is documentation only by design and ships no runtime. In-house implementations run privately in production under NDA; none is independent of the author, who was the architect or consultant on each. Tooling around the specification, where it exists, is governed separately and places no obligation on an implementer.
+- No public case studies exist yet. Converting private practice into public evidence is the explicit goal of the current phase.
+- The specification is in its public review phase: [ocom.uno/why](https://ocom.uno/why) invites critique, and independent implementations are sought.
 
-- Object primitives — the Object abstraction and its core specializations (Entity, Domain, Workflow, Event, Lifecycle).
-- Terminology — a single, authoritative vocabulary (Core Terminology) that later documents are required to use consistently.
-- Core principles — the ten normative principles (Core Principles) that every OCOM model must conform to.
+## Future directions
 
-**Current position:** substantially in place. The Core, Meta, Models, Language, Lifecycles, Memory, Domains, and Entities specification documents already exist in draft (v0.1) form, and this Wiki is itself a Phase 1 deliverable — the documentation layer that makes the foundation legible to new architects, developers, and researchers.
+`ROADMAP.md` frames these as directions for exploration, evidenced by observed need, not commitments or planned releases:
 
-## Phase 2 — Runtime Model
+- Whether OBS-003 is a real, repeated boundary; this depends on independent Reference Cases still to be submitted.
+- What a Reference Implementation and a Reference Agent would require, if and when the specification is judged stable enough; not yet scoped.
+- Whether further Domain-level practice surfaces additional Reference Cases worth recording.
+- Two items from earlier planning that were never realized and remain open questions: an "Object Passport" concept (no such document exists; `Meta/Identity.md` and `Meta/Metadata.md` cover related ground) and a dedicated Security specification (nothing exists under this name).
+- An idea, not a governance artifact: documenting evidence thresholds and promotion criteria for Specification evolution, if independent reviews reveal recurring patterns the methodology does not cover.
+- Whether agent-facing access beyond the static Knowledge API is warranted; depends on observed demand.
+- Public, independently authored case studies, which the repository calls the bar for claiming adoption maturity; sought, not scheduled.
 
-**Focus:** prove the foundation can actually run, not just describe.
+## What this page does not do
 
-- Operational memory — a working implementation of the Memory specification's layered model, evidence overlay, and confidence assessment.
-- Event sourcing layer — a working implementation of the Business Event Architecture: immutable event generation, ownership, and traceability.
-- Lifecycle engine — a working implementation of state transitions, validation, and governance for real object instances.
-
-**Current position:** early, active prototyping. The **OCOM-Reader** reference adapter in this repository is already exercising pieces of this phase — a source-agnostic `OCOMObject` core, an `Evidence` model kept structurally separate from metadata, and a pluggable Adapter/Normalizer pipeline (deterministic and LLM-based normalizers, identity resolution, a classification engine) — but it is explicitly scoped as a first proof-of-concept Adapter, not the runtime model in full.
-
-## Phase 3 — Validation
-
-**Focus:** test the model against reality before it hardens into a standard.
-
-- Pilot implementation — apply OCOM to a real operational domain end-to-end.
-- Real-world testing — exercise the model against actual organizational complexity, not synthetic examples.
-- Metrics — establish how "correctness" and "value" are measured for an OCOM implementation, so validation is more than anecdotal.
-
-**Current position:** not yet started. This phase depends on Phase 2's runtime model reaching enough maturity to pilot against a real domain.
-
-## Phase 4 — Standardization
-
-**Focus:** turn a validated model into a stable, adoptable standard.
-
-- Reference architecture — a complete, validated architectural reference (this Wiki's [[Architecture]] page, and the specification's own Reference Architecture documents, are early contributions toward this).
-- Developer documentation — implementation guides for building conformant Adapters, Normalizers, and Domains.
-- External research documentation — publishing OCOM's model and findings for outside review, critique, and adoption.
-
-**Current position:** foundational pieces exist (the Reference Architecture documents are already published as *informative*, and this Wiki begins the developer/researcher-facing documentation layer), but standardization itself cannot precede Phase 3 validation.
-
-## Governance of Change
-
-Per the specification's own Governance document, changes at any phase must preserve conceptual consistency, avoid unnecessary complexity, and maintain backward compatibility whenever practical; proposed changes should state their motivation, rationale, expected impact, and compatibility assessment, and normative changes require review before becoming part of the specification. The roadmap above is expected to evolve under that same discipline — phases may be reordered, merged, or reprioritized as Phase 2 and Phase 3 surface real findings, but changes to the foundational principles from Phase 1 are held to a higher bar of review.
-
-## See Also
-
-- [[Home]] — the core hypothesis this roadmap exists to validate
-- [[Architecture]] — the architecture Phase 2 and Phase 4 are working to prove out and standardize
+It does not add dates, phases or deliverables that `ROADMAP.md` does not contain. The July 2026 draft of this wiki page described a four-phase plan (Concept Foundation, Runtime Model, Validation, Standardization); that plan is not in the repository and is not restated here.

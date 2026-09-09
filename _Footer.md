@@ -1,0 +1,1 @@
+Convenience Representation over [github.com/DenisHogberg/OCOM](https://github.com/DenisHogberg/OCOM). Informative; defines nothing. The repository is the source of truth. Cite OCOM via the concept DOI [10.5281/zenodo.21510450](https://doi.org/10.5281/zenodo.21510450). Specification text CC BY 4.0, code Apache-2.0.

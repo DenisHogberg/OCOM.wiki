@@ -1,0 +1,37 @@
+# Core Vocabulary
+
+**Type:** Convenience Representation (informative). **Retells:** the 13 term documents in [docs/Meta/](https://github.com/DenisHogberg/OCOM/tree/main/docs/Meta). **Checked against:** commit `872f3c2`, 9 September 2026.
+
+The Core Vocabulary is version **0.1**: thirteen terms, each defined once at the Meta tier and referenced everywhere else. It is its own version track, separate from the Constitution (v1.0) and the Specification reading path (v0.2); see [Publication Model](Publication-Model). Each term is published on ocom.uno as a Projection (HTML, JSON, JSON-LD, Markdown) generated from the canonical Markdown file; the canonical source is GitHub and the projection is never edited directly.
+
+This page does not define or restate any term. The middle column quotes the first sentence of each document's Definition section verbatim. Read the canonical file for the full text (Purpose, Definition, Business Meaning, and the rest).
+
+| Term | Definition (verbatim, first sentence) | Document ID | Canonical file | Term card |
+|---|---|---|---|---|
+| Object | "An Object is an identifiable and governable element that exists within the operational model." | META-OBJECT-01 | [docs/Meta/Object.md](https://github.com/DenisHogberg/OCOM/blob/main/docs/Meta/Object.md) | [/vocabulary/object](https://ocom.uno/vocabulary/object) |
+| Identity | "Identity is the persistent and unique representation of an Object." | META-IDENTITY-01 | [docs/Meta/Identity.md](https://github.com/DenisHogberg/OCOM/blob/main/docs/Meta/Identity.md) | [/vocabulary/identity](https://ocom.uno/vocabulary/identity) |
+| Metadata | "Metadata is structured information that describes the characteristics, context, or management attributes of an Object." | META-METADATA-01 | [docs/Meta/Metadata.md](https://github.com/DenisHogberg/OCOM/blob/main/docs/Meta/Metadata.md) | [/vocabulary/metadata](https://ocom.uno/vocabulary/metadata) |
+| Relationship | "A Relationship is a governed semantic association between Objects." | META-RELATIONSHIP-01 | [docs/Meta/Relationship.md](https://github.com/DenisHogberg/OCOM/blob/main/docs/Meta/Relationship.md) | [/vocabulary/relationship](https://ocom.uno/vocabulary/relationship) |
+| Reference | "A Reference is a directed association from one Object to another." | META-REFERENCE-01 | [docs/Meta/Reference.md](https://github.com/DenisHogberg/OCOM/blob/main/docs/Meta/Reference.md) | [/vocabulary/reference](https://ocom.uno/vocabulary/reference) |
+| Registry | "A Registry is a managed collection of identifiable Objects organized according to defined governance rules." | META-REGISTRY-01 | [docs/Meta/Registry.md](https://github.com/DenisHogberg/OCOM/blob/main/docs/Meta/Registry.md) | [/vocabulary/registry](https://ocom.uno/vocabulary/registry) |
+| Classification | "Classification is the assignment of one or more descriptive categories to an Object." | META-CLASSIFICATION-01 | [docs/Meta/Classification.md](https://github.com/DenisHogberg/OCOM/blob/main/docs/Meta/Classification.md) | [/vocabulary/classification](https://ocom.uno/vocabulary/classification) |
+| Capability | "A Capability is a governed description of an ability possessed or provided by an Object." | META-CAPABILITY-01 | [docs/Meta/Capability.md](https://github.com/DenisHogberg/OCOM/blob/main/docs/Meta/Capability.md) | [/vocabulary/capability](https://ocom.uno/vocabulary/capability) |
+| Contract | "A Contract is a governed agreement between two or more Objects." | META-CONTRACT-01 | [docs/Meta/Contract.md](https://github.com/DenisHogberg/OCOM/blob/main/docs/Meta/Contract.md) | [/vocabulary/contract](https://ocom.uno/vocabulary/contract) |
+| Policy | "A Policy is a governed set of rules that defines expected behavior or constraints applicable to one or more Objects." | META-POLICY-01 | [docs/Meta/Policy.md](https://github.com/DenisHogberg/OCOM/blob/main/docs/Meta/Policy.md) | [/vocabulary/policy](https://ocom.uno/vocabulary/policy) |
+| Constraint | "A Constraint is a governed condition that restricts or requires specific characteristics, states, or behaviors." | META-CONSTRAINT-01 | [docs/Meta/Constraint.md](https://github.com/DenisHogberg/OCOM/blob/main/docs/Meta/Constraint.md) | [/vocabulary/constraint](https://ocom.uno/vocabulary/constraint) |
+| Ownership | "Ownership is the assignment of responsibility for one or more managed Objects." | META-OWNERSHIP-01 | [docs/Meta/Ownership.md](https://github.com/DenisHogberg/OCOM/blob/main/docs/Meta/Ownership.md) | [/vocabulary/ownership](https://ocom.uno/vocabulary/ownership) |
+| Organization | "An Organization is an identifiable and governable Object that represents an independent participant within the operational ecosystem." | META-ORGANIZATION-01 | [docs/Meta/Organization.md](https://github.com/DenisHogberg/OCOM/blob/main/docs/Meta/Organization.md) | [/vocabulary/organization](https://ocom.uno/vocabulary/organization) |
+
+The overview document for the tier is [docs/Meta/Overview.md](https://github.com/DenisHogberg/OCOM/blob/main/docs/Meta/Overview.md); the index is [docs/Meta/README.md](https://github.com/DenisHogberg/OCOM/blob/main/docs/Meta/README.md). All thirteen carry Status `Draft`, which per `docs/Governance/Documentation-Standards.md` means normative and currently in force, subject to revision before a final version.
+
+## Notes recorded in the repository
+
+- **Organization was added later under the same version label.** `Publication-Manifest.md` records that `docs/Meta/Organization.md` was added on 25 July 2026 (decided in `CAND-005`), three days after the `v1.0.0` release commit, with no version bump. "Core Vocabulary v0.1" therefore does not by itself distinguish the 12-term set from the 13-term set; the commit does.
+- **Not every core concept is a Core Vocabulary term.** Entity, Domain, Event, State, Lifecycle and Workflow are defined at the Models tier ([docs/Models/](https://github.com/DenisHogberg/OCOM/blob/main/docs/Models/README.md)) and have no term card. Memory is specified at the Memory tier, where the Definition of Evidence is reserved for a future version (FW-001). Agent, Tool and Evaluation are defined in the AI extension. `Publication-Model.md` names the confusion this causes as the reason for its tier model.
+- **Relationship has two documents.** `Meta/Relationship.md` and `Models/Relationship.md` both exist; the divergence between them is recorded as AO-002 and AO-017 in `Architecture-Observations.md`.
+- **Concepts referenced but not defined as terms** are listed automatically by the site at [/governance/candidates](https://ocom.uno/governance/candidates) (seven as of this check: Evaluation, Governance, Lifecycle, Workflow, Agent, Memory, Tool). That page is a signal generated from the knowledge graph, not a governance decision and not the ADR Candidates queue.
+- **Changing a term** goes through an ordinary ADR Candidate, per term (`Publication-Model.md`, versioning table). During the Architecture Freeze (`CAND-007`) no new Canonical Principle and no new Meta Object is admitted outside the Freeze-exception route; see [Governance](Governance).
+
+## Machine-readable forms
+
+Published by the external Publication Engine, not versioned in the repository (a known gap recorded in `Publication-Model.md`): [vocabulary index](https://ocom.uno/vocabulary), [glossary.json](https://ocom.uno/glossary.json), [llms.txt](https://ocom.uno/llms.txt), per-term records such as [object.json](https://ocom.uno/vocabulary/object.json), and the [Knowledge API](https://ocom.uno/api/v1).
